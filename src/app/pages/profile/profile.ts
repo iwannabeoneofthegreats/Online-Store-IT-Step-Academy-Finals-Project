@@ -74,7 +74,7 @@ export class Profile implements OnInit {
         if (error instanceof HttpErrorResponse && error.status === 401) {
           this.authService.logout();
           this.userService.setCurrentProfile(null);
-          void this.router.navigateByUrl('/login');
+          void this.router.navigateByUrl('/auth/login');
           return;
         }
 

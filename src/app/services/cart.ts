@@ -53,7 +53,7 @@ export class CartService {
   add(product: Product): boolean {
     if (!this.authService.isAuthenticated()) {
       this.requireLogin();
-      void this.router.navigateByUrl('/login');
+      void this.router.navigateByUrl('/auth/login');
       return false;
     }
 

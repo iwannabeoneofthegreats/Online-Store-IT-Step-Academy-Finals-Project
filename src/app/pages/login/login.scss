@@ -111,6 +111,18 @@
   color: var(--color-error);
 }
 
+.login-forgot-password {
+  justify-self: end;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.login-forgot-password:hover,
+.login-forgot-password:focus-visible {
+  text-decoration: underline;
+}
+
 .login-back {
   justify-self: center;
   margin-top: 4px;

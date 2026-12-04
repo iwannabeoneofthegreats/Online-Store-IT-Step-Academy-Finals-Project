@@ -63,7 +63,7 @@ export class FavoritesService {
       this.cartService.requireLogin(
         'Please sign in or register before adding items to your favorites.',
       );
-      void this.router.navigateByUrl('/login');
+      void this.router.navigateByUrl('/auth/login');
       return;
     }
 

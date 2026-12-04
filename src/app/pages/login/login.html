@@ -45,6 +45,8 @@
       </button>
     </div>
 
+    <a class="login-forgot-password" routerLink="/auth/forgot-password">Forgot password?</a>
+
     @if (loginForm.controls.password.dirty && loginForm.controls.password.value) {
       <div class="password-requirements">
         @for (
@@ -65,7 +67,7 @@
     </button>
 
     <p class="login-account-link">
-      Don't have an account? <a routerLink="/register">Create one</a>
+      Don't have an account? <a routerLink="/auth/register">Create one</a>
     </p>
     <a class="login-back" routerLink="/">Back to store</a>
   </form>

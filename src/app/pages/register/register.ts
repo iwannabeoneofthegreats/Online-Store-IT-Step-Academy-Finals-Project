@@ -107,6 +107,6 @@ export class Register {
   }
 
   goToLogin(): void {
-    this.router.navigateByUrl('/login');
+    this.router.navigateByUrl('/auth/login');
   }
 }

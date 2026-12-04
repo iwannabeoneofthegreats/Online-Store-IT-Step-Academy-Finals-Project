@@ -14,11 +14,11 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Client
   },
   {
-    path: 'login',
+    path: 'auth/login',
     renderMode: RenderMode.Client
   },
   {
-    path: 'register',
+    path: 'auth/register',
     renderMode: RenderMode.Client
   },
   {

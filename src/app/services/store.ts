@@ -12,6 +12,8 @@ import {
   ReviewsResponse,
   CheckoutResponse,
 } from '../models/productTypes';
+import { environment } from '../../environments/environment';
+import { ResetPasswordRequest } from '../models/userTypes';
 
 @Injectable({
   providedIn: 'root',
@@ -21,7 +23,7 @@ export class StoreService {
   private http = inject(HttpClient);
 
   readonly searchTerm = signal('');
-  private apiUrl = 'https://shopapi.stepacademy.ge/api';
+  private apiUrl = environment.ApiUrl;
 
   getCategories(): Observable<CategoriesResponse> {
     return this.http.get<CategoriesResponse>(
@@ -91,6 +93,18 @@ export class StoreService {
     return this.http.put(`${this.apiUrl}/cart/edit-quantity`, body);
   }
 
+  forgotPassword(email: string): Observable<{data: string}> {
+    return this.http.post<{data: string}>(`${this.apiUrl}/auth/forget-password/${encodeURIComponent(email)}`,
+      {}
+    )
+  }
+
+  resetPassword(body: ResetPasswordRequest): Observable<unknown> {
+    return this.http.put<unknown>(`${this.apiUrl}/auth/reset-password`,
+      body
+    )
+  }
+
   getFavorite(page = 1, take = 10): Observable<ProductsResponse> {
     return this.http.get<ProductsResponse>(`${this.apiUrl}/favorites`, {
       params: { Page: page, Take: take },
@@ -136,11 +150,11 @@ export class StoreService {
     return this.http.delete(`${this.apiUrl}/reviews/${reviewId}`);
   }
 
-checkout(): Observable<CheckoutResponse> {
-  return this.http.post<CheckoutResponse>(
-    `${this.apiUrl}/users/checkout`,
-    {},
-  );
-}
+  checkout(): Observable<CheckoutResponse> {
+    return this.http.post<CheckoutResponse>(
+      `${this.apiUrl}/users/checkout`,
+      {},
+    );
+  }
 
 }

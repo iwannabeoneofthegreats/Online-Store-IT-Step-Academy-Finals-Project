@@ -20,22 +20,23 @@ const requireCartAuthentication = () => {
   }
 
   inject(CartService).requireLogin();
-  return inject(Router).parseUrl('/login');
+  return inject(Router).parseUrl('/auth/login');
 };
 
 const requireProfileAuthentication = () =>
-  inject(AuthService).isAuthenticated() || inject(Router).parseUrl('/login');
+  inject(AuthService).isAuthenticated() || inject(Router).parseUrl('/auth/login');
 
 export const routes: Routes = [
   { path: '', component: Main },
-  { path: 'login', component: Login },
-  { path: 'register', component: Register },
-  { path: 'shops', component: Shop },
-  { path: 'product/:id', component: ProductDetail },
-  { path: 'cart', component: Cart, canActivate: [requireCartAuthentication] },
-  { path: 'profile', component: Profile, canActivate: [requireProfileAuthentication] },
-  { path: 'favorites', component: Favorites, canActivate: [requireProfileAuthentication] },
+  { path: 'auth/login', loadComponent: () => import('./pages/login/login').then(m => m.Login) },
+  { path: 'auth/register', loadComponent: () => import('./pages/register/register').then(m => m.Register) },
+  { path: 'auth/forgot-password', loadComponent: () => import('./pages/forgot-password/forgot-password').then(m => m.ForgotPassword) },
+  { path: 'shops', loadComponent: () => import('./pages/shop/shop').then(m => m.Shop) },
+  { path: 'product/:id', loadComponent: () => import('./pages/product-detail/product-detail').then(m => m.ProductDetail) },
+  { path: 'cart', loadComponent: () => import('./pages/cart/cart').then(m => m.Cart), canActivate: [requireCartAuthentication] },
+  { path: 'profile', loadComponent: () => import('./pages/profile/profile').then(m => m.Profile), canActivate: [requireProfileAuthentication] },
+  { path: 'favorites', loadComponent: () => import('./pages/favorites/favorites').then(m => m.Favorites), canActivate: [requireProfileAuthentication] },
   { path: 'shop', pathMatch: 'full', redirectTo: 'shops' },
   { path: 'categories', pathMatch: 'full', redirectTo: 'shops' },
-  { path: 'categories/:id', component: Products },
+  { path: 'categories/:id', loadComponent: () => import('./pages/products/products').then(m => m.Products) },
 ];
