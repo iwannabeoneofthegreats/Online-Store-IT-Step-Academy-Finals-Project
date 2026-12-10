@@ -41,6 +41,8 @@ export class Profile implements OnInit {
   readonly passwordSaving = signal(false);
   readonly passwordMessage = signal('');
   readonly passwordError = signal('');
+  readonly profileDeleting = signal(false);
+  readonly deleteError = signal('');
 
   private pictureReader: FileReader | null = null;
 
@@ -307,5 +309,31 @@ export class Profile implements OnInit {
     }
 
     return error instanceof Error ? error.message : fallback;
+  }
+  deleteProfile(): void {
+    if (this.profileDeleting()) {
+      return;
+    }
+
+    const confirmed = window.confirm(
+      'Are you sure you want to permanently delete your profile? This cannot be undone.',
+    );
+    if (!confirmed) {
+      return;
+    }
+
+    this.profileDeleting.set(true);
+    this.deleteError.set('');
+    this.userService.deleteProfile().subscribe({
+      next: () => {
+        this.signOut();
+      },
+      error: (error: unknown) => {
+        this.deleteError.set(
+          this.getErrorMessage(error, 'Could not delete your profile. Please try again.'),
+        );
+        this.profileDeleting.set(false);
+      },
+    });
   }
 }

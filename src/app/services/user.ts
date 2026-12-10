@@ -46,4 +46,8 @@ export class UserService {
   changePassword(body: ChangePasswordRequest): Observable<unknown> {
     return this.http.put(`${this.apiUrl}/change-password`, body);
   }
+
+  deleteProfile(): Observable<unknown> {
+    return this.http.delete(`${this.apiUrl}/delete-profile`)
+  }
 }

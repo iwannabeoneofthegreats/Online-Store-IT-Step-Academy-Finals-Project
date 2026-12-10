@@ -222,6 +222,24 @@
           </button>
         </form>
       </section>
+
+      <section class="profile-card profile-delete-section" aria-labelledby="profile-delete-heading">
+        <div>
+          <h2 id="profile-delete-heading">Delete profile</h2>
+          <p class="profile-delete-description">This permanently deletes your account and cannot be undone.</p>
+        </div>
+        @if (deleteError()) {
+          <p class="profile-error" role="alert">{{ deleteError() }}</p>
+        }
+        <button
+          class="profile-button profile-delete-button"
+          type="button"
+          [disabled]="profileDeleting()"
+          (click)="deleteProfile()"
+        >
+          {{ profileDeleting() ? 'Deleting...' : 'Delete profile' }}
+        </button>
+      </section>
     </div>
   }
 </main>
