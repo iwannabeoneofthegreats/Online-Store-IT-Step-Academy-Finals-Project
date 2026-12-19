@@ -2,6 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { isPlatformBrowser } from '@angular/common';
 import { computed, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { ResendEmailResponse } from '../models/userTypes';
 
 interface LoginResponse {
   data: {
@@ -18,7 +20,7 @@ export class AuthService {
   private readonly accessToken = signal(
     this.isBrowser ? localStorage.getItem('accessToken') : null,
   );
-  private readonly apiUrl = 'https://shopapi.stepacademy.ge/api';
+  private readonly apiUrl = environment.ApiUrl;
 
   readonly isAuthenticated = computed(() => this.accessToken() !== null);
 
@@ -61,10 +63,18 @@ export class AuthService {
     );
   }
 
+  resendVerification(email: string): Observable<ResendEmailResponse> {
+    return this.http.post<ResendEmailResponse>(`${this.apiUrl}/auth/resend-email-verification/${encodeURIComponent(email)}`,
+  {})
+  }
+
   logout(): void {
     if (this.isBrowser) {
       localStorage.removeItem('accessToken');
     }
     this.accessToken.set(null);
   }
+
+
+
 }

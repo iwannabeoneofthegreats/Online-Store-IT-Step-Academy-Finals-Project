@@ -1,5 +1,6 @@
 :host {
   display: block;
+  
 }
 
 .shop-benefits {
@@ -23,6 +24,7 @@
   background: var(--color-surface);
   text-align: center;
   transition: border-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
 }
 
 .shop-benefit:hover {

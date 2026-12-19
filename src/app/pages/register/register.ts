@@ -22,6 +22,7 @@ export class Register {
   readonly verificationPending = signal(false);
   readonly verified = signal(false);
   readonly email = signal('');
+  readonly successMessage = signal('');
   private readonly emailPattern = '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$';
   private readonly passwordPattern = '^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8,}$';
   readonly registrationForm = this.formBuilder.nonNullable.group({
@@ -104,6 +105,27 @@ export class Register {
           );
         },
       });
+  }
+
+  resendEmail(): void {
+
+    if(this.loading()) return;
+    
+    this.loading.set(true)
+    this.error.set('')
+    this.successMessage.set('')
+
+    this.authService.resendVerification(this.email()).pipe(finalize(() => this.loading.set(false))).subscribe({
+      next: (res) => {
+        this.successMessage.set('A new verification code has been sent to your email.')
+      },
+      error: (error: HttpErrorResponse) => {
+        this.error.set(
+          error.error?.detail ??
+            'Failed to resend the verification email. Please try again.',
+        );
+      }
+    })
   }
 
   goToLogin(): void {

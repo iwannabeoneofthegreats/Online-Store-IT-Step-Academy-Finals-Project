@@ -1,11 +1,19 @@
+
 <main class="register-page">
   <section class="register-card">
     @if (verified()) {
-      <p class="register-eyebrow">Email verified</p>
-      <h1>You're all set</h1>
-      <p class="register-intro">Your account is ready. Sign in to continue.</p>
-      <button type="button" (click)="goToLogin()">Go to sign in</button>
-    } @else if (verificationPending()) {
+      <div class="verified-state">
+        <p class="register-eyebrow">Email verified</p>
+        <h1>You're all set</h1>
+        <p class="register-intro">
+          Your account is ready. Sign in to continue.
+        </p>
+        <button class="verified-button" type="button" (click)="goToLogin()">
+          Go to sign in
+        </button>
+      </div>
+    }
+    @else if (verificationPending()) {
       <form [formGroup]="verificationForm" (ngSubmit)="submitVerification()">
         <p class="register-eyebrow">One last step</p>
         <h1>Verify your email</h1>
@@ -25,24 +33,52 @@
           <p class="register-error" role="alert">{{ error() }}</p>
         }
 
+        @if (successMessage()) {
+          <p class="register-success" role="status">
+            {{ successMessage() }}
+          </p>
+        }
+
         <button type="submit" [disabled]="verificationForm.invalid || loading()">
           {{ loading() ? 'Verifying...' : 'Verify email' }}
         </button>
       </form>
-    } @else {
+
+      <p class="register-account-link">
+        Didn't receive the email?
+        <button
+          type="button"
+          class="resend-link"
+          [disabled]="loading()"
+          (click)="resendEmail()"
+        >
+          Resend verification email
+        </button>
+      </p>
+    }
+    @else {
       <form [formGroup]="registrationForm" (ngSubmit)="submitRegistration()">
         <p class="register-eyebrow">Join TechNest</p>
         <h1>Create account</h1>
         <p class="register-intro">Create an account to shop with us.</p>
 
         <label for="firstName">First name</label>
-        <input id="firstName" type="text" autocomplete="given-name" formControlName="firstName" />
+        <input
+          id="firstName"
+          type="text"
+          autocomplete="given-name"
+          formControlName="firstName"
+        />
 
         <label for="lastName">Last name</label>
-        <input id="lastName" type="text" autocomplete="family-name" formControlName="lastName" />
+        <input
+          id="lastName"
+          type="text"
+          autocomplete="family-name"
+          formControlName="lastName"
+        />
 
         <label for="email">Email</label>
-
         <input
           id="email"
           type="email"
@@ -61,37 +97,37 @@
           </p>
         }
 
-      <label for="password">Password</label>
+        <label for="password">Password</label>
 
-      <div class="password-field">
-        <input
-          id="password"
-          [type]="passwordVisible() ? 'text' : 'password'"
-          autocomplete="new-password"
-          formControlName="password"
-          [class.invalid]="registrationForm.controls.password.invalid && registrationForm.controls.password.touched"
-        />
+        <div class="password-field">
+          <input
+            id="password"
+            [type]="passwordVisible() ? 'text' : 'password'"
+            autocomplete="new-password"
+            formControlName="password"
+            [class.invalid]="registrationForm.controls.password.invalid && registrationForm.controls.password.touched"
+          />
 
-        <button
-          class="password-toggle"
-          type="button"
-          aria-controls="password"
-          (click)="passwordVisible.set(!passwordVisible())"
-        >
-          {{ passwordVisible() ? 'Hide' : 'Show' }}
-        </button>
-      </div>
-
-      @if (registrationForm.controls.password.dirty && registrationForm.controls.password.value) {
-        <div class="password-requirements">
-          @for (
-            requirement of getPasswordRequirements(registrationForm.controls.password.value);
-            track requirement
-          ) {
-            <p class="login-error">{{ requirement }}</p>
-          }
+          <button
+            class="password-toggle"
+            type="button"
+            aria-controls="password"
+            (click)="passwordVisible.set(!passwordVisible())"
+          >
+            {{ passwordVisible() ? 'Hide' : 'Show' }}
+          </button>
         </div>
-      }
+
+        @if (registrationForm.controls.password.dirty && registrationForm.controls.password.value) {
+          <div class="password-requirements">
+            @for (
+              requirement of getPasswordRequirements(registrationForm.controls.password.value);
+              track requirement
+            ) {
+              <p class="login-error">{{ requirement }}</p>
+            }
+          </div>
+        }
 
         @if (error()) {
           <p class="register-error" role="alert">{{ error() }}</p>
@@ -103,9 +139,13 @@
       </form>
     }
 
-    <p class="register-account-link">
-      Already have an account? <a routerLink="/auth/login">Sign in</a>
-    </p>
+    @if (!verificationPending()) {
+      <p class="register-account-link">
+        Already have an account?
+        <a routerLink="/auth/login">Sign in</a>
+      </p>
+    }
+
     <a class="register-back" routerLink="/">Back to Home page</a>
   </section>
 </main>

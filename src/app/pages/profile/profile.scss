@@ -33,15 +33,33 @@
 }
 
 .profile-sign-out {
+  display: inline-flex;
   min-height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--color-line);
-  border-radius: 9px;
-  background: var(--color-surface);
-  color: var(--color-ink);
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid #c03939;
+  border-radius: 10px;
+  background: #c03939;
+  color: #fff;
   cursor: pointer;
   font: inherit;
-  font-weight: 650;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: #fff;
+    color: #c03939;
+    border-color: #c03939;
+  }
+
+  &:disabled {
+    border-color: var(--color-disabled-line);
+    background: var(--color-disabled-surface);
+    color: var(--color-disabled-ink);
+    cursor: not-allowed;
+  }
 }
 
 .profile-sign-out:hover {

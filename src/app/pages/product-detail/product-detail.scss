@@ -28,6 +28,159 @@
   box-shadow: var(--shadow-card);
 }
 
+/* Rating form */
+.product-reviews__form select,
+.product-reviews__form button {
+  position: relative;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+/* Select rating */
+.product-reviews__form select {
+  min-height: 46px;
+  padding: 0 38px 0 14px;
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.product-reviews__form select:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: 0 7px 18px rgb(0 0 0 / 7%);
+}
+
+/* Submit rating */
+.product-reviews__form button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  border: 1px solid var(--color-primary);
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.product-reviews__form button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: var(--color-surface);
+  color: var(--color-primary);
+}
+
+.product-reviews__form button:disabled {
+  border-color: var(--color-disabled-line);
+  background: var(--color-disabled-surface);
+  color: var(--color-disabled-ink);
+  cursor: not-allowed;
+}
+
+.product-reviews__form button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  box-shadow: 0 7px 18px rgb(0 0 0 / 12%);
+}
+
+.product-reviews__delete {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border: 1px solid #c03939;
+  border-radius: 10px;
+  background: #c03939;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.product-reviews__delete:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #fff;
+  color: #c03939;
+  border-color: #c03939;
+}
+
+.product-reviews__delete:disabled {
+  border-color: var(--color-disabled-line);
+  background: var(--color-disabled-surface);
+  color: var(--color-disabled-ink);
+  cursor: not-allowed;
+}
+
+/* Animated border */
+.product-reviews__form select,
+.product-reviews__form button {
+  background-image: linear-gradient(
+    var(--color-surface),
+    var(--color-surface)
+  );
+  background-origin: border-box;
+}
+
+.product-reviews__form button {
+  background-image: none;
+}
+
+.product-reviews__form select:focus-visible,
+.product-reviews__form button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Disabled state */
+.product-reviews__form select:disabled,
+.product-reviews__form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.product-reviews__item {
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  cursor: pointer;
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+    box-shadow: 0 10px 24px rgb(0 0 0 / 7%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-reviews__item {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-reviews__form select,
+  .product-reviews__form button {
+    transition: none;
+  }
+}
+
 .related-products {
   margin-top: clamp(40px, 6vw, 64px);
 }
@@ -203,8 +356,23 @@
 }
 
 @media (max-width: 700px) {
+
+  .related-products__grid {
+    grid-template-columns: minmax(0, 480px);
+    justify-content: center;
+    gap: 50px;
+  }
+
   .product-detail {
     grid-template-columns: 1fr;
+  }
+
+  .product-reviews__form {
+    margin-left: 16px;
+  }
+
+  #product-reviews-heading {
+    margin-left: 15px;
   }
 
   .product-detail__image {

@@ -67,6 +67,7 @@
         <form class="product-reviews__form" (submit)="submitReview($event)">
           <label for="product-review-rating">Your rating</label>
           <select
+            style="cursor: pointer;"
             id="product-review-rating"
             [value]="reviewRating()"
             [disabled]="reviewSubmitting()"

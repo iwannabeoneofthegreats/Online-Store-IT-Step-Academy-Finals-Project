@@ -1,10 +1,20 @@
 <main class="cart-page">
+  @if (successMessage()) {
+    <div
+      class="cart-success-toast"
+      [class.fade-out]="!toastVisible()"
+      role="status"
+    >
+      <span class="cart-success-toast__icon">✓</span>
+      {{ successMessage() }}
+    </div>
+  }
   <header class="cart-header">
     <div>
       <p class="cart-eyebrow">Your items</p>
       <h1>Shopping cart</h1>
     </div>
-    <a class="cart-continue" routerLink="/shops">Continue shopping</a>
+    <a style="text-decoration: none;" class="cart-continue" routerLink="/shops">Continue shopping</a>
   </header>
 
   @if (cartService.items().length === 0) {
@@ -58,7 +68,7 @@
               class="cart-item__remove"
               type="button"
               [attr.aria-label]="'Remove ' + item.product.name + ' from cart'"
-              (click)="cartService.remove(item.id)"
+              (click)="removeItem(item.id)"
             >
               Remove
             </button>
