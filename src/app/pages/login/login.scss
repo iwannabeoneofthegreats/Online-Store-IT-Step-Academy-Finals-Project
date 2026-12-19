@@ -61,6 +61,36 @@
   position: relative;
 }
 
+.login-forgot-password,
+.login-account-link a {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+  transition: transform 0.25s ease, color 0.25s ease;
+
+  &::after {
+    position: absolute;
+    right: 0;
+    bottom: -2px;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    color: var(--color-primary);
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
+  }
+}
+
 .login-card .password-field input {
   width: 100%;
   padding-right: 68px;
@@ -124,16 +154,40 @@
 }
 
 .login-back {
+  position: relative;
+  display: inline-block;
   justify-self: center;
-  margin-top: 4px;
-  color: var(--color-muted);
+  font-family: inherit;
   font-size: 0.9rem;
-  text-decoration: none;
-}
-
-.login-back:hover {
+  font-weight: 700;
   color: var(--color-ink);
-  text-decoration: underline;
+  text-decoration: none !important;
+
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+
+  &::after {
+    position: absolute;
+    right: 0;
+    bottom: -3px;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    content: '';
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-1px);
+    color: var(--color-primary);
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 .login-account-link {
